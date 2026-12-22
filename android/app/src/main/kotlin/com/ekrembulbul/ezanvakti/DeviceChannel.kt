@@ -53,6 +53,16 @@ class DeviceChannel(private val activity: Activity) {
                         }
                         result.success(null)
                     }
+                    "openAutostartSettings" -> {
+                        if (!openXiaomiAutostart()) {
+                            open(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, withPackage = true)
+                        }
+                        result.success(null)
+                    }
+                    "openBatteryOptimizationList" -> {
+                        open(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS)
+                        result.success(null)
+                    }
                     "isQuietModeSupported" -> result.success(QuietModeController.isSupported())
                     "hasQuietModeAccess" -> result.success(QuietModeController.hasAccess(activity))
                     "openQuietModeAccessSettings" -> {

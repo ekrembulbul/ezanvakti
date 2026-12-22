@@ -570,5 +570,16 @@
   "actionDontShowAgain": "لا تعرض مجددًا",
   "qiblaCompassUnavailable": "لا توجد بوصلة في هذا الهاتف. استخدم الزاوية أعلاه مقيسة من الشمال.",
   "prefsNextPrayerNotification": "الصلاة القادمة في شريط الإشعارات",
-  "prefsNextPrayerNotificationHint": "تبقى الصلاة القادمة والعد التنازلي ظاهرين، وعلى شاشة القفل أيضًا."
+  "prefsNextPrayerNotificationHint": "تبقى الصلاة القادمة والعد التنازلي ظاهرين، وعلى شاشة القفل أيضًا.",
+  "permissionSetupTitle": "الأذونات",
+  "permissionSetupBody": "لتصلك التذكيرات في وقتها.",
+  "permissionNotificationsHint": "تذكيرات أوقات الصلاة",
+  "permissionAlarmsHint": "يرن في الوضع الصامت وعلى شاشة القفل",
+  "permissionAutostart": "التشغيل التلقائي",
+  "permissionAutostartHint": "فعّل «أوقات الصلاة والمنبه» في القائمة",
+  "permissionBattery": "قيود البطارية",
+  "permissionBatteryHint": "ابحث عن «أوقات الصلاة والمنبه» في القائمة وأزل القيود",
+  "permissionOpenSetting": "افتح الإعداد",
+  "permissionDone": "تم",
+  "actionContinue": "متابعة"
 }

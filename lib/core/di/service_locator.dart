@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:geolocator/geolocator.dart';
 import 'package:http/http.dart' as http;
 import 'package:url_launcher/url_launcher.dart';
 import '../../features/daily_content/data/daily_content_api.dart';
@@ -26,6 +27,7 @@ import '../../features/alarms/data/native_alarm_service.dart';
 import '../../features/alarms/domain/alarm_scheduler.dart';
 import '../../features/alarms/domain/mission_coordinator.dart';
 import '../../features/alarms/domain/alarms_manager.dart';
+import '../../features/permissions/domain/permission_setup.dart';
 import '../interfaces/prayer_time_provider.dart';
 import '../interfaces/local_storage.dart';
 import '../interfaces/notification_service.dart';
@@ -203,6 +205,17 @@ class ServiceLocator {
 
     final deviceSettings = DeviceSettingsService();
     register<DeviceSettingsService>(deviceSettings);
+    register<PermissionSetup>(
+      PermissionSetup(
+        storage: localStorage,
+        notificationService: get<NotificationService>(),
+        alarmService: alarmService,
+        exactAlarmService: get<ExactAlarmService>(),
+        device: deviceSettings,
+        openAppSettings: Geolocator.openAppSettings,
+        isAndroid: Platform.isAndroid,
+      ),
+    );
     // Sessiz pencerelerde telefonu Rahatsız Etme'ye alma planı (Android).
     final quietPhoneScheduler = QuietPhoneScheduler(
       storage: localStorage,

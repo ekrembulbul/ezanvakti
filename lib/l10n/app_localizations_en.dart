@@ -1977,4 +1977,39 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get prefsNextPrayerNotificationHint =>
       'The next prayer and countdown stay visible, also on the lock screen.';
+
+  @override
+  String get permissionSetupTitle => 'Permissions';
+
+  @override
+  String get permissionSetupBody => 'So your reminders arrive on time.';
+
+  @override
+  String get permissionNotificationsHint => 'Prayer time reminders';
+
+  @override
+  String get permissionAlarmsHint => 'Rings on silent and on the lock screen';
+
+  @override
+  String get permissionAutostart => 'Autostart';
+
+  @override
+  String get permissionAutostartHint =>
+      'Turn on Prayer Times & Alarm in the list';
+
+  @override
+  String get permissionBattery => 'Battery restriction';
+
+  @override
+  String get permissionBatteryHint =>
+      'Find Prayer Times & Alarm in the list and remove the restriction';
+
+  @override
+  String get permissionOpenSetting => 'Open setting';
+
+  @override
+  String get permissionDone => 'Done';
+
+  @override
+  String get actionContinue => 'Continue';
 }

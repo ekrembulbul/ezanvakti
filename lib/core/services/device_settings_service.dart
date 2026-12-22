@@ -70,6 +70,14 @@ class DeviceSettingsService {
   Future<void> openBatteryOptimizationSettings() =>
       _call('openBatteryOptimizationSettings');
 
+  /// Xiaomi grubunun "otomatik başlatma" listesi; açılamazsa uygulama
+  /// ayrıntıları gelir (anahtar orada da var).
+  Future<void> openAutostartSettings() => _call('openAutostartSettings');
+
+  /// Üreticiye bakmadan doğrudan pil optimizasyonu listesi.
+  Future<void> openBatteryOptimizationList() =>
+      _call('openBatteryOptimizationList');
+
   /// Telefonu susturma Android 10 (API 29) ve sonrasında var.
   Future<bool> isQuietModeSupported() =>
       _bool('isQuietModeSupported', fallback: false);

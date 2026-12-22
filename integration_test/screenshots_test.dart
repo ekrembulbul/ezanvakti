@@ -1,7 +1,8 @@
 import 'package:ezanvakti/core/di/service_locator.dart';
 import 'package:ezanvakti/core/models/alarm.dart';
 import 'package:ezanvakti/core/models/appearance_settings.dart';
-import 'package:ezanvakti/core/models/notification_setting.dart' show PrayerType;
+import 'package:ezanvakti/core/models/notification_setting.dart'
+    show PrayerType;
 import 'package:ezanvakti/core/theme/day_phase.dart';
 import 'package:ezanvakti/core/theme/theme_controller.dart';
 import 'package:ezanvakti/features/alarms/domain/alarms_manager.dart';
@@ -118,6 +119,11 @@ Future<void> _captureOnboarding(
   await shot('04-konum-onay');
 
   await tester.tap(find.text('Kaydet'));
+  await _wait(tester, const Duration(seconds: 2));
+
+  // Eksik izin varsa ana ekrandan önce izin ekranı gelir.
+  final skipPermissions = find.text('Devam');
+  if (skipPermissions.evaluate().isNotEmpty) await tester.tap(skipPermissions);
   await _wait(tester, const Duration(seconds: 15));
   await shot('05-ana-ekran');
 }

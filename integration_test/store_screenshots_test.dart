@@ -8,6 +8,7 @@ import 'package:ezanvakti/core/models/notification_setting.dart'
 import 'package:ezanvakti/core/theme/theme_controller.dart';
 import 'package:ezanvakti/features/alarms/domain/alarms_manager.dart';
 import 'package:ezanvakti/features/location/domain/location_repository.dart';
+import 'package:ezanvakti/features/permissions/domain/permission_setup.dart';
 import 'package:ezanvakti/l10n/app_localizations.dart';
 import 'package:ezanvakti/main.dart' as app;
 import 'package:flutter/material.dart';
@@ -39,6 +40,7 @@ void main() {
 
     await _seedLocation(locator.get<LocationRepository>());
     await _seedAlarms(locator.get<AlarmsManager>());
+    await locator.get<PermissionSetup>().markDone();
 
     // Görüntüler Türkçe kaydın; Android emülatöründe sistem dili kökten
     // değiştirilemediği için uygulamaya giden cihaz dili testte sabitlenir.

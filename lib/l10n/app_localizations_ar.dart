@@ -1959,4 +1959,39 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get prefsNextPrayerNotificationHint =>
       'تبقى الصلاة القادمة والعد التنازلي ظاهرين، وعلى شاشة القفل أيضًا.';
+
+  @override
+  String get permissionSetupTitle => 'الأذونات';
+
+  @override
+  String get permissionSetupBody => 'لتصلك التذكيرات في وقتها.';
+
+  @override
+  String get permissionNotificationsHint => 'تذكيرات أوقات الصلاة';
+
+  @override
+  String get permissionAlarmsHint => 'يرن في الوضع الصامت وعلى شاشة القفل';
+
+  @override
+  String get permissionAutostart => 'التشغيل التلقائي';
+
+  @override
+  String get permissionAutostartHint =>
+      'فعّل «أوقات الصلاة والمنبه» في القائمة';
+
+  @override
+  String get permissionBattery => 'قيود البطارية';
+
+  @override
+  String get permissionBatteryHint =>
+      'ابحث عن «أوقات الصلاة والمنبه» في القائمة وأزل القيود';
+
+  @override
+  String get permissionOpenSetting => 'افتح الإعداد';
+
+  @override
+  String get permissionDone => 'تم';
+
+  @override
+  String get actionContinue => 'متابعة';
 }
