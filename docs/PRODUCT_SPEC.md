@@ -83,7 +83,16 @@ Türkiye için (başlangıçta) Awqat Salah API üzerinden Diyanet verisini alı
 
 ## 5) İzinler ve kullanıcı onayı (MVP’nin parçası)
 
-İzin isteme prensibi: İhtiyaç oldukça iste. İlk açılışta izin bombardımanı yok.
+İzin isteme prensibi: Bildirim ve alarm izinleri ile telefonun pil ayarı, konum seçildikten sonra ve ana ekrandan önce **tek bir izin ekranında** istenir. Sistem pencereleri art arda açılmaz; kullanıcı her satıra kendisi dokunur ve izin vermeden de "Devam" diyebilir.
+
+- Ekran bir kez gösterilir. Güncelleyen kullanıcı da eksiği varsa bir kez görür. Uygulama bekleyen bir alarm için açıldıysa ekran sonraki açılışa kalır.
+- Yalnız o telefonda gereken satırlar görünür: alarm satırı iOS'ta 26.1+ sürümde, Android'de izin kapalıysa; pil satırı ek uyutma sistemi olan markalarda (`BatteryAdvice`); "Otomatik başlatma" Xiaomi, Redmi ve POCO'da.
+- Uygulama pil ayarını kendisi değiştiremez, ilgili listeyi açar. Otomatik başlatmanın durumu okunamadığı için satır, ayar ekranı açılınca tamamlanmış sayılır.
+
+### 5.0 İlk kurulum varsayılanları
+- Bildirimler (hepsi açık, her gün): altı vakitten güneş dışındakiler tam vaktinde; güneşten 30 dk, ikindiden 15 dk, yatsıdan 15 dk ve akşam öncesi kerahatten 15 dk önce.
+- Alarm: her gün 07:00, **kapalı**. Alarm desteklemeyen iOS sürümünde eklenmez.
+- Varsayılanlar bir kez oluşturulur; silinen geri gelmez, güncelleyen kullanıcının listesine dokunulmaz.
 
 ### 5.1 Bildirim izni (kritik)
 - iOS: bildirim izni olmadan bildirim gönderilemez.
