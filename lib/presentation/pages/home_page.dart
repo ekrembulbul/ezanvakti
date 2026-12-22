@@ -519,9 +519,14 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
     try {
       // Alarmlar depodan gelir, ağa bağlı değil: vakit isteği sürerken ya da
       // başarısız olsa da liste dolu olsun.
-      appState.setAlarms(
-        await ServiceLocator().get<AlarmsManager>().getAlarms(),
-      );
+      final alarmsManager = ServiceLocator().get<AlarmsManager>();
+      try {
+        await alarmsManager.ensureDefaultSeeded();
+      } catch (e, s) {
+        // Hazır alarm kolaylık; eklenemezse vakitler yine yüklenir.
+        logger.warning('Default alarm seeding failed', e, s);
+      }
+      appState.setAlarms(await alarmsManager.getAlarms());
       final data = await _dataLoaderService.loadPrayerData(
         location,
         forceRefresh: forceRefresh,

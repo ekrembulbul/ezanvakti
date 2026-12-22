@@ -1,3 +1,4 @@
+import '../../../core/models/derived_time.dart';
 import '../../../core/models/notification_setting.dart';
 
 const List<NotificationSetting> defaultNotificationSettings = [
@@ -33,8 +34,9 @@ const List<NotificationSetting> defaultNotificationSettings = [
   ),
   NotificationSetting(
     prayerType: PrayerType.maghrib,
+    derivedKind: DerivedTimeKind.preMaghrib,
     isActive: true,
-    minutesBefore: 60,
+    minutesBefore: 15,
   ),
   NotificationSetting(
     prayerType: PrayerType.isha,
