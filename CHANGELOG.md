@@ -4,6 +4,16 @@ Bu projedeki dikkate değer değişiklikler bu dosyada belgelenir.
 Biçim [Keep a Changelog](https://keepachangelog.com/tr/1.0.0/) temellidir ve
 proje [Semantic Versioning](https://semver.org/lang/tr/) kullanır.
 
+## [1.1.0] - 2026-12-23
+
+### Eklendi
+- **İlk açılışta izin ekranı:** Konum seçildikten sonra bildirim ve alarm izni ile telefonun pil ayarı tek ekranda isteniyor; yalnız o telefonda gerekenler görünüyor ve izin vermeden de geçilebiliyor. Güncelleyen kullanıcı da eksik izni varsa ekranı bir kez görüyor.
+- **Pil ayarı baştan yapılabiliyor (Android):** Samsung, Xiaomi, Huawei, Oppo ve benzeri telefonlarda pil kısıtlaması, Xiaomi, Redmi ve POCO'da ayrıca otomatik başlatma ilgili ayar ekranına götüren satırlarla soruluyor.
+- **Hazır alarm:** Yeni kurulumda her gün 07:00 için kapalı bir alarm hazır geliyor; silinirse geri gelmiyor.
+
+### Değişti
+- **Varsayılan kerahat bildirimi:** Yeni kurulumda akşamdan 60 dakika önceki bildirimin yerine akşam öncesi kerahatten 15 dakika önce gelen bildirim var. Mevcut kullanıcıların bildirim ve alarm listesi değişmiyor.
+
 ## [1.0.2] - 2026-11-13
 
 ### Android
