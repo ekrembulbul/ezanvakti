@@ -14,6 +14,32 @@ class AlarmsManager {
 
   Future<List<Alarm>> getAlarms() => storage.getAlarms();
 
+  static const String _defaultSeededKey = 'alarm_defaults_initialized';
+
+  /// Kimlik sabit: ilk açılışta iki yükleme çakışsa da tek satır oluşur.
+  static const Alarm _defaultAlarm = Alarm(
+    id: 'default-0700',
+    kind: AlarmKind.fixed,
+    hour: 7,
+    isActive: false,
+  );
+
+  /// Yeni kuruluma bir kez, kapalı 07:00 alarmı ekler; kullanıcı silerse geri
+  /// gelmez. Bildirim varsayılanları oluşmadan önce çağrılmalı: güncelleyen
+  /// kullanıcı onların varlığından tanınır ve listesine dokunulmaz.
+  Future<void> ensureDefaultSeeded() async {
+    if (await storage.getSetting(_defaultSeededKey) == 'true') return;
+    // İşaretlenmez: alarmı olmayan sürümde satır görünmezdi.
+    if (!await scheduler.alarmService.isSupported()) return;
+
+    final isExistingInstall =
+        await storage.isNotificationDefaultsInitialized() ||
+        (await storage.getNotificationSettings()).isNotEmpty ||
+        (await getAlarms()).isNotEmpty;
+    if (!isExistingInstall) await storage.saveAlarm(_defaultAlarm);
+    await storage.setSetting(_defaultSeededKey, 'true');
+  }
+
   /// Ekler veya (aynı id ise) günceller. Tek seferlik alarmın hedef günü
   /// burada belirlenir ([AlarmScheduler.onceDateForSave]); [prayerTimes] ve
   /// [skips] bu yüzden zorunlu — verilmezse çıpalı alarmın günü bulunamaz,

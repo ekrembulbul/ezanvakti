@@ -1968,4 +1968,38 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get prefsNextPrayerNotificationHint =>
       'Sıradaki vakit ve geri sayım sürekli görünür; kilit ekranında da.';
+
+  @override
+  String get permissionSetupTitle => 'İzinler';
+
+  @override
+  String get permissionSetupBody => 'Hatırlatmaların vaktinde gelmesi için.';
+
+  @override
+  String get permissionNotificationsHint => 'Vakit hatırlatmaları';
+
+  @override
+  String get permissionAlarmsHint => 'Sessizde ve kilit ekranında çalar';
+
+  @override
+  String get permissionAutostart => 'Otomatik başlatma';
+
+  @override
+  String get permissionAutostartHint => 'Ezan Vakti\'yi listede aç';
+
+  @override
+  String get permissionBattery => 'Pil kısıtlaması';
+
+  @override
+  String get permissionBatteryHint =>
+      'Listede Ezan Vakti\'yi bul, kısıtlamayı kaldır';
+
+  @override
+  String get permissionOpenSetting => 'Ayarı aç';
+
+  @override
+  String get permissionDone => 'Tamamlandı';
+
+  @override
+  String get actionContinue => 'Devam';
 }

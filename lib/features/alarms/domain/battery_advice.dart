@@ -34,7 +34,7 @@ class BatteryAdvice {
     required bool hasActiveAlarm,
   }) {
     if (dismissed || !hasActiveAlarm) return false;
-    return _restricted(status);
+    return isRestricted(status);
   }
 
   /// Ayarlardaki "bildirim çubuğunda sıradaki vakit" uyarısı: aynı markalarda
@@ -43,9 +43,10 @@ class BatteryAdvice {
   static bool shouldWarnForNextPrayer({
     required BatteryStatus status,
     required bool enabled,
-  }) => enabled && _restricted(status);
+  }) => enabled && isRestricted(status);
 
-  static bool _restricted(BatteryStatus status) {
+  /// Üreticinin ek uyutma sistemi var ve uygulama muaf değil.
+  static bool isRestricted(BatteryStatus status) {
     if (status.ignoringOptimizations) return false;
     return aggressiveBrands.contains(status.manufacturer) ||
         aggressiveBrands.contains(status.brand);

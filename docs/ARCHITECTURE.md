@@ -28,10 +28,11 @@ Her feature kendi içinde `data/` (dış dünya) ve `domain/` (iş kuralları) o
 | `prayer_times` | `diyanet_provider` (`vakit-api`, yıllık dosya + ETag), `sqlite_storage` | `prayer_times_repository`, `offline_state_manager`, `prayer_time_tuner` |
 | `notifications` | `flutter_local_notification_service` | `notification_scheduler`, `notification_settings_manager` |
 | `location` | `places_api` (sunucuda il/ilçe araması + koordinat→ilçe), `gps_location_service` (izin + cihaz koordinatı + çözümleme) | `location_repository`, `location_service`, `location_monitor_service`, `location_migration_service` |
+| `permissions` | — | `permission_setup` (ilk açılış izin ekranının satırları ve durumu) |
 | `home_widget` | `home_widget_publisher` (App Group'a yazma) | `widget_snapshot`, `widget_snapshot_builder`, `widget_snapshot_publish` |
 
 ### `lib/presentation` — UI
-- **`pages/`** — `AppRoot` (ilk açılış yönlendirmesi), `HomePage` (ana orkestrasyon).
+- **`pages/`** — `AppRoot` (ilk açılış yönlendirmesi: konum → izinler → ana ekran), `HomePage` (ana orkestrasyon).
 - **`screens/`** — ekranlar (home, calendar, settings, location, notification ayarları).
 - **`widgets/`** — yeniden kullanılabilir UI parçaları (feature'a göre gruplu).
 - **`controllers/`**, **`services/`** — UI'a özel ince koordinasyon (örn. GPS izleme kontrolcüsü).

@@ -9,7 +9,9 @@ import '../../features/location/data/places_api.dart';
 import '../../features/location/domain/location_migration_service.dart';
 import '../../features/location/domain/location_repository.dart';
 import '../screens/location_add_screen.dart';
+import '../../features/permissions/domain/permission_setup.dart';
 import '../screens/location_migration_screen.dart';
+import '../screens/permission_setup_screen.dart';
 import 'home_page.dart';
 
 class AppRoot extends StatefulWidget {
@@ -24,6 +26,9 @@ class _AppRootState extends State<AppRoot> {
 
   /// Kullanıcı kararı bekleyen eski konum kayıtları; `null` ise ekran yok.
   MigrationReport? _migration;
+
+  /// İzin ekranının satırları; boşsa ekran yok.
+  List<PermissionStep> _permissionSteps = const [];
 
   @override
   void initState() {
@@ -42,8 +47,18 @@ class _AppRootState extends State<AppRoot> {
       if (activeLocation != null) appState.setActiveLocation(activeLocation);
     } catch (e) {
       AppLogger().error('Initial setup failed', e);
-    } finally {
-      if (mounted) setState(() => _isChecking = false);
+    }
+    _permissionSteps = await _loadPermissionSteps();
+    if (mounted) setState(() => _isChecking = false);
+  }
+
+  /// İzin durumu okunamazsa ekran atlanır; uygulama açılmaya devam eder.
+  Future<List<PermissionStep>> _loadPermissionSteps() async {
+    try {
+      return await ServiceLocator().get<PermissionSetup>().pendingSteps();
+    } catch (e, s) {
+      AppLogger().warning('Permission setup check failed', e, s);
+      return const [];
     }
   }
 
@@ -99,7 +114,13 @@ class _AppRootState extends State<AppRoot> {
 
     return Consumer<AppState>(
       builder: (context, appState, child) {
-        if (appState.hasActiveLocation) {
+        if (appState.hasActiveLocation && _permissionSteps.isNotEmpty) {
+          return PermissionSetupScreen(
+            setup: ServiceLocator().get<PermissionSetup>(),
+            steps: _permissionSteps,
+            onFinished: () => setState(() => _permissionSteps = const []),
+          );
+        } else if (appState.hasActiveLocation) {
           return HomePage(key: ValueKey(appState.activeLocation?.id));
         } else {
           final locator = ServiceLocator();

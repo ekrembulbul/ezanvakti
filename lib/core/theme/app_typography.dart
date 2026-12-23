@@ -39,6 +39,15 @@ class AppTypography {
     fontFeatures: _tabular,
   );
 
+  /// Tek seferlik kurulum ekranının gövdedeki başlığı.
+  static const TextStyle setupTitle = TextStyle(
+    fontFamily: fontFamily,
+    fontSize: 24,
+    fontWeight: FontWeight.w800,
+    fontVariations: _w800,
+    letterSpacing: -0.4,
+  );
+
   /// App bar başlığı.
   static const TextStyle screenTitle = TextStyle(
     fontFamily: fontFamily,

@@ -18,6 +18,7 @@ import 'package:ezanvakti/core/models/appearance_settings.dart';
 import 'package:ezanvakti/core/interfaces/notification_service.dart';
 import 'package:ezanvakti/core/models/location.dart';
 import 'package:ezanvakti/core/models/prayer_time.dart';
+import 'package:ezanvakti/core/models/derived_time.dart';
 import 'package:ezanvakti/core/models/notification_setting.dart';
 import 'package:ezanvakti/features/notifications/domain/notification_scheduler.dart';
 import 'package:ezanvakti/features/notifications/domain/notification_settings_manager.dart';
@@ -448,6 +449,19 @@ void main() {
         await manager.getSettings(),
         hasLength(defaultNotificationSettings.length),
       );
+    });
+
+    test('varsayılanlarda akşam öncesi kerahatten 15 dk önce bildirim var, '
+        'akşamdan 60 dk önce yok', () async {
+      await manager.ensureDefaultsSeeded();
+
+      final evening = (await manager.getSettings())
+          .where((s) => s.prayerType == PrayerType.maghrib)
+          .map((s) => (s.derivedKind, s.minutesBefore, s.isActive));
+      expect(evening, [
+        (null, 0, true),
+        (DerivedTimeKind.preMaghrib, 15, true),
+      ]);
     });
 
     test(

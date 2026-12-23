@@ -3525,6 +3525,72 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Sıradaki vakit ve geri sayım sürekli görünür; kilit ekranında da.'**
   String get prefsNextPrayerNotificationHint;
+
+  /// İlk açılış izin ekranının başlığı
+  ///
+  /// In tr, this message translates to:
+  /// **'İzinler'**
+  String get permissionSetupTitle;
+
+  /// İzin ekranının açıklaması
+  ///
+  /// In tr, this message translates to:
+  /// **'Hatırlatmaların vaktinde gelmesi için.'**
+  String get permissionSetupBody;
+
+  /// Bildirim izni satırının alt metni
+  ///
+  /// In tr, this message translates to:
+  /// **'Vakit hatırlatmaları'**
+  String get permissionNotificationsHint;
+
+  /// Alarm izni satırının alt metni
+  ///
+  /// In tr, this message translates to:
+  /// **'Sessizde ve kilit ekranında çalar'**
+  String get permissionAlarmsHint;
+
+  /// Xiaomi otomatik başlatma satırı
+  ///
+  /// In tr, this message translates to:
+  /// **'Otomatik başlatma'**
+  String get permissionAutostart;
+
+  /// Otomatik başlatma satırının alt metni; uygulama adı telefondaki adıyla yazılır
+  ///
+  /// In tr, this message translates to:
+  /// **'Ezan Vakti\'yi listede aç'**
+  String get permissionAutostartHint;
+
+  /// Pil optimizasyonu satırı
+  ///
+  /// In tr, this message translates to:
+  /// **'Pil kısıtlaması'**
+  String get permissionBattery;
+
+  /// Pil satırının alt metni; uygulama adı telefondaki adıyla yazılır
+  ///
+  /// In tr, this message translates to:
+  /// **'Listede Ezan Vakti\'yi bul, kısıtlamayı kaldır'**
+  String get permissionBatteryHint;
+
+  /// Sistem ayarını açan düğme
+  ///
+  /// In tr, this message translates to:
+  /// **'Ayarı aç'**
+  String get permissionOpenSetting;
+
+  /// Tamamlanan iznin onay işareti, ekran okuyucu için
+  ///
+  /// In tr, this message translates to:
+  /// **'Tamamlandı'**
+  String get permissionDone;
+
+  /// Düğme
+  ///
+  /// In tr, this message translates to:
+  /// **'Devam'**
+  String get actionContinue;
 }
 
 class _AppLocalizationsDelegate

@@ -570,5 +570,16 @@
   "actionDontShowAgain": "Don't show again",
   "qiblaCompassUnavailable": "This phone has no compass. Use the angle above, measured from north.",
   "prefsNextPrayerNotification": "Next prayer in the notification bar",
-  "prefsNextPrayerNotificationHint": "The next prayer and countdown stay visible, also on the lock screen."
+  "prefsNextPrayerNotificationHint": "The next prayer and countdown stay visible, also on the lock screen.",
+  "permissionSetupTitle": "Permissions",
+  "permissionSetupBody": "So your reminders arrive on time.",
+  "permissionNotificationsHint": "Prayer time reminders",
+  "permissionAlarmsHint": "Rings on silent and on the lock screen",
+  "permissionAutostart": "Autostart",
+  "permissionAutostartHint": "Turn on Prayer Times & Alarm in the list",
+  "permissionBattery": "Battery restriction",
+  "permissionBatteryHint": "Find Prayer Times & Alarm in the list and remove the restriction",
+  "permissionOpenSetting": "Open setting",
+  "permissionDone": "Done",
+  "actionContinue": "Continue"
 }

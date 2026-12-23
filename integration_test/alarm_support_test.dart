@@ -66,6 +66,13 @@ void main() {
     appState.setAlarms(const [alarm]);
     appState.setActiveLocation(location);
 
+    // Eksik izin varsa ana ekrandan önce izin ekranı gelir.
+    await tester.pump(const Duration(seconds: 1));
+    final skipPermissions = find.text('Devam');
+    if (skipPermissions.evaluate().isNotEmpty) {
+      await tester.tap(skipPermissions);
+    }
+
     await _waitFor(tester, find.text('Hatırlatıcılar'));
     await tester.tap(find.text('Hatırlatıcılar'));
     await _waitFor(tester, find.text('Alarmlar'));
