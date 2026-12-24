@@ -53,7 +53,8 @@ Metin ve görüntüler fastlane `upload_to_app_store` eylemiyle yüklenir (2 Kas
   değil içerik olarak (`key`) verilir.
 - Sayfada "App Review Information" hiç kaydedilmemişse eylem metinleri yükledikten
   sonra "No data" ile düşer; görüntüler o zaman `skip_metadata:true` ile ayrıca yüklenir.
-- Sürüm sayfası `1.0`; bu sayfaya yalnız sürüm adı 1.0.0 olan bir derleme bağlanabilir.
+- Sürüm sayfası 24 Aralık 2026'da `1.0`'dan `1.1.0`'a çevrildi (derleme 82). Sayfaya yalnız
+  aynı sürüm adını taşıyan derleme bağlanır; önce sürüm alanı değiştirilip kaydedilir.
 
 ## Uygulama gizliliği (App Privacy)
 
@@ -98,13 +99,13 @@ alanına aşağıdaki metin, kaydın bağlantısıyla birlikte yazılır.
 ```
 1. Screen recording (physical iPhone 17, iOS 27.3, version 1.1.0, starting from app launch):
 <RECORDING LINK>
-The video has two parts recorded on the same device. The first shows first launch, permissions, creating an alarm and the other screens. The second (from about 2:09) shows an alarm ringing and being stopped; it was recorded over a cable, so the status bar shows 9:41. The recording has no sound; on the device the alarm is audible.
+The video has two parts recorded on the same device. The first shows first launch, permissions, creating an alarm and the other screens. The second (from about 2:09) shows an alarm ringing and being stopped; it was recorded over a cable, so the status bar shows 9:41. The recording has no sound.
 
 2. Purpose and audience
 Ezan Vakti & Alarm is a free prayer-times app for Muslims in Türkiye. It shows the daily prayer times published by the Presidency of Religious Affairs of Türkiye (Diyanet) for the user's district and rings an alarm at a prayer time (or a set offset before/after it) until the user stops or snoozes it, like the Clock app. It also offers a monthly prayer calendar, makruh (kerahat) time warnings, qibla direction, nearby mosques, the weekly Friday sermon, daily religious content, a dhikr counter and home/lock screen widgets. It solves a common problem: generic alarm apps cannot follow prayer times that shift every day, and notifications are easy to miss. There are no accounts, ads, in-app purchases or user-generated content.
 
 3. Setup and main features
-No login or sample files are needed. On first launch, search for a district (e.g. "Istanbul") or allow location to pick the nearest one; a one-time Permissions screen then asks for notification and alarm permission (both optional), and the home screen shows today's times and a countdown. To create an alarm: Reminders tab > add > choose a prayer time (optionally with an offset) or a fixed time, choose days and save. Other features are on the main tabs and the home screen cards.
+No login or sample files are needed. On first launch, search for a district (e.g. "Istanbul") or allow location to pick the nearest one; a one-time Permissions screen then asks for notification and alarm permission (both optional), and the home screen shows today's times and a countdown. To create an alarm: Reminders tab > add > choose a prayer time (optionally with an offset) or a fixed time, choose days and save. Other features are on the main tabs and the home screen cards. The camera is used only if the user chooses the optional "scan QR code" task to stop an alarm.
 
 4. External services
 - Our own server (ezanvakti.ekrembulbul.com) serves prayer times, district lists, religious days, the Friday sermon and daily content. The server collects this public data from Diyanet's official websites; the app never talks to third parties for this data. The server sits behind Cloudflare.
