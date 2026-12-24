@@ -96,8 +96,9 @@ derlemesiyle (ilk açılış izin ekranı) çekilmelidir; 1.0.0 sunucuya ulaşam
 alanına aşağıdaki metin, kaydın bağlantısıyla birlikte yazılır.
 
 ```
-1. Screen recording (physical iPhone, latest iOS, starting from app launch):
+1. Screen recording (physical iPhone 17, iOS 27.3, version 1.1.0, starting from app launch):
 <RECORDING LINK>
+The video has two parts recorded on the same device. The first shows first launch, permissions, creating an alarm and the other screens. The second (from about 2:09) shows an alarm ringing and being stopped; it was recorded over a cable, so the status bar shows 9:41. The recording has no sound; on the device the alarm is audible.
 
 2. Purpose and audience
 Ezan Vakti & Alarm is a free prayer-times app for Muslims in Türkiye. It shows the daily prayer times published by the Presidency of Religious Affairs of Türkiye (Diyanet) for the user's district and rings an alarm at a prayer time (or a set offset before/after it) until the user stops or snoozes it, like the Clock app. It also offers a monthly prayer calendar, makruh (kerahat) time warnings, qibla direction, nearby mosques, the weekly Friday sermon, daily religious content, a dhikr counter and home/lock screen widgets. It solves a common problem: generic alarm apps cannot follow prayer times that shift every day, and notifications are easy to miss. There are no accounts, ads, in-app purchases or user-generated content.
