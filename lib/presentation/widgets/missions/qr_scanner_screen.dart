@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import '../../../l10n/l10n_extensions.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
 
+import 'camera_permission_gate.dart';
 import 'torch_button.dart';
 
 /// Tam ekran QR okuyucu; okunan **ilk** kodu döndürür.
@@ -74,10 +75,12 @@ class _QrScannerScreenState extends State<QrScannerScreen> {
       ),
       body: widget.codes != null
           ? const SizedBox.expand()
-          : MobileScanner(
-              controller: _controller,
-              onDetect: (capture) =>
-                  _submit(capture.barcodes.firstOrNull?.rawValue),
+          : CameraPermissionGate(
+              builder: (_) => MobileScanner(
+                controller: _controller,
+                onDetect: (capture) =>
+                    _submit(capture.barcodes.firstOrNull?.rawValue),
+              ),
             ),
     );
   }

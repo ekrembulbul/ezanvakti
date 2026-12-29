@@ -2416,5 +2416,11 @@
   "permissionDone": "Tamamlandı",
   "@permissionDone": {"description": "Tamamlanan iznin onay işareti, ekran okuyucu için"},
   "actionContinue": "Devam",
-  "@actionContinue": {"description": "Düğme"}
+  "@actionContinue": {"description": "Düğme"},
+  "cameraPermissionOff": "Kamera izni kapalı",
+  "@cameraPermissionOff": {"description": "QR okuyucuda izin yokken başlık"},
+  "cameraPermissionOffHint": "Kodu okutmak için kamera izni ver.",
+  "@cameraPermissionOffHint": {"description": "QR okuyucuda izin yokken açıklama"},
+  "cameraPermissionAlarmWarning": "Kamera izni kapalı. QR görevli alarm çaldığında kod okutulamaz.",
+  "@cameraPermissionAlarmWarning": {"description": "Hatırlatıcılar ekranı uyarı bandı"}
 }

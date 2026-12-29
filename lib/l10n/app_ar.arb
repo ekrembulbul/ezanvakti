@@ -581,5 +581,8 @@
   "permissionBatteryHint": "ابحث عن «أوقات الصلاة والمنبه» في القائمة وأزل القيود",
   "permissionOpenSetting": "افتح الإعداد",
   "permissionDone": "تم",
-  "actionContinue": "متابعة"
+  "actionContinue": "متابعة",
+  "cameraPermissionOff": "إذن الكاميرا متوقف",
+  "cameraPermissionOffHint": "امنح إذن الكاميرا لمسح الرمز.",
+  "cameraPermissionAlarmWarning": "إذن الكاميرا متوقف. لن يمكن مسح الرمز عند رنين منبه بمهمة QR."
 }

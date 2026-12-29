@@ -2012,4 +2012,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get actionContinue => 'Continue';
+
+  @override
+  String get cameraPermissionOff => 'Camera permission is off';
+
+  @override
+  String get cameraPermissionOffHint => 'Allow camera access to scan the code.';
+
+  @override
+  String get cameraPermissionAlarmWarning =>
+      'Camera permission is off. The code can\'t be scanned when a QR alarm rings.';
 }

@@ -10,6 +10,7 @@ import 'snooze_notice.dart';
 import 'package:flutter/material.dart';
 
 import '../../../core/models/alarm.dart';
+import '../../../core/services/camera_permission_service.dart';
 import '../../../core/models/alarm_mission.dart';
 import '../../../core/theme/app_typography.dart';
 import '../../../core/theme/tokens_context.dart';
@@ -75,6 +76,10 @@ class AlarmsSection extends StatelessWidget {
   final VoidCallback? onOpenBatterySettings;
   final VoidCallback? onDismissBatteryWarning;
 
+  /// QR görevinin kamera izni; kapalıyken çalan alarmın kodu okutulamaz.
+  final CameraPermission cameraPermission;
+  final VoidCallback? onResolveCameraPermission;
+
   const AlarmsSection({
     super.key,
     required this.alarms,
@@ -99,6 +104,8 @@ class AlarmsSection extends StatelessWidget {
     this.showBatteryWarning = false,
     this.onOpenBatterySettings,
     this.onDismissBatteryWarning,
+    this.cameraPermission = CameraPermission.granted,
+    this.onResolveCameraPermission,
   });
 
   @override
@@ -109,6 +116,7 @@ class AlarmsSection extends StatelessWidget {
       children: [
         ?_permissionBanner(context),
         ?_fullScreenBanner(context),
+        ?_cameraBanner(context),
         ?_batteryBanner(context),
         Expanded(child: alarms.isEmpty ? _empty(context) : _list(context)),
         _footer(context),
@@ -388,6 +396,30 @@ class AlarmsSection extends StatelessWidget {
         action: TextButton(
           onPressed: onOpenFullScreenSettings,
           child: Text(context.l10n.actionOpen),
+        ),
+      ),
+    );
+  }
+
+  Widget? _cameraBanner(BuildContext context) {
+    final needsCamera = alarms.any(
+      (alarm) => alarm.isActive && alarm.mission == AlarmMission.qr,
+    );
+    if (!needsCamera || cameraPermission == CameraPermission.granted) {
+      return null;
+    }
+    return Padding(
+      padding: const EdgeInsets.only(top: 12),
+      child: InfoBanner(
+        icon: Icons.no_photography_rounded,
+        text: context.l10n.cameraPermissionAlarmWarning,
+        action: TextButton(
+          onPressed: onResolveCameraPermission,
+          child: Text(
+            cameraPermission == CameraPermission.blocked
+                ? context.l10n.permissionOpenSetting
+                : context.l10n.permissionGrant,
+          ),
         ),
       ),
     );

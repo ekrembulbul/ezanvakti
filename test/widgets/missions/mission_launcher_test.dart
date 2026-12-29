@@ -2,6 +2,8 @@ import 'dart:async';
 
 import 'package:ezanvakti/core/config/mission_tuning.dart';
 import 'package:ezanvakti/core/di/service_locator.dart';
+import 'package:ezanvakti/core/services/camera_permission_service.dart';
+import '../../support/permission_fakes.dart';
 import 'package:ezanvakti/core/interfaces/alarm_service.dart';
 import 'package:ezanvakti/core/interfaces/local_storage.dart';
 import 'package:ezanvakti/core/models/alarm.dart';
@@ -65,6 +67,12 @@ void main() {
 
     final locator = ServiceLocator();
     locator.register<LocalStorage>(storage);
+    locator.register<CameraPermissionService>(
+      FakeCameraPermission(
+        current: CameraPermission.blocked,
+        answer: CameraPermission.blocked,
+      ),
+    );
     locator.register<AlarmService>(alarmService);
     final scheduler = AlarmScheduler(
       alarmService: alarmService,

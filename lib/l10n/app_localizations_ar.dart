@@ -1994,4 +1994,14 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get actionContinue => 'متابعة';
+
+  @override
+  String get cameraPermissionOff => 'إذن الكاميرا متوقف';
+
+  @override
+  String get cameraPermissionOffHint => 'امنح إذن الكاميرا لمسح الرمز.';
+
+  @override
+  String get cameraPermissionAlarmWarning =>
+      'إذن الكاميرا متوقف. لن يمكن مسح الرمز عند رنين منبه بمهمة QR.';
 }

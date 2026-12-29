@@ -2002,4 +2002,14 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get actionContinue => 'Devam';
+
+  @override
+  String get cameraPermissionOff => 'Kamera izni kapalı';
+
+  @override
+  String get cameraPermissionOffHint => 'Kodu okutmak için kamera izni ver.';
+
+  @override
+  String get cameraPermissionAlarmWarning =>
+      'Kamera izni kapalı. QR görevli alarm çaldığında kod okutulamaz.';
 }

@@ -16,10 +16,12 @@ import '../../core/interfaces/local_storage.dart';
 import '../../core/interfaces/alarm_service.dart';
 import '../../core/interfaces/notification_service.dart';
 import '../../core/models/alarm.dart';
+import '../../core/models/alarm_mission.dart';
 import '../../core/models/mission_session.dart';
 import 'mission_launcher.dart';
 import '../../core/models/notification_setting.dart';
 import '../../core/providers/app_state.dart';
+import '../../core/services/camera_permission_service.dart';
 import '../../core/services/device_settings_service.dart';
 import '../../core/services/exact_alarm_service.dart';
 import '../../core/utils/app_logger.dart';
@@ -85,9 +87,13 @@ class _RemindersScreenState extends State<RemindersScreen>
   bool _fullScreenAllowed = true;
   BatteryStatus _batteryStatus = BatteryStatus.unknown;
   bool _batteryDismissed = false;
+  CameraPermission _cameraPermission = CameraPermission.granted;
 
   DeviceSettingsService get _device =>
       ServiceLocator().get<DeviceSettingsService>();
+
+  CameraPermissionService get _camera =>
+      ServiceLocator().get<CameraPermissionService>();
 
   LocalStorage get _storage => ServiceLocator().get<LocalStorage>();
 
@@ -307,6 +313,7 @@ class _RemindersScreenState extends State<RemindersScreen>
     final battery = await _device.batteryStatus();
     final dismissed =
         await _storage.getSetting(BatteryAdvice.dismissedKey) == 'true';
+    final camera = await _camera.status();
 
     if (!mounted) return;
     context.read<AppState>().setAlarmsSupported(supported);
@@ -318,6 +325,7 @@ class _RemindersScreenState extends State<RemindersScreen>
       _fullScreenAllowed = fullScreen;
       _batteryStatus = battery;
       _batteryDismissed = dismissed;
+      _cameraPermission = camera;
     });
   }
 
@@ -665,6 +673,23 @@ class _RemindersScreenState extends State<RemindersScreen>
     await _refreshPermissions();
   }
 
+  /// Kamera izni QR alarmı kaydedilirken istenir: kod elle yazılmış ya da
+  /// kayıtlılardan seçilmişse ilk soru alarm çalarken gelirdi. Reddedilse de
+  /// alarm kayıtlıdır; uyarı bandı kalır.
+  Future<void> _ensureCameraPermission(Alarm alarm) async {
+    if (alarm.mission != AlarmMission.qr) return;
+    final before = await _camera.status();
+    final after = before == CameraPermission.askable
+        ? await _camera.request()
+        : before;
+    if (mounted) setState(() => _cameraPermission = after);
+  }
+
+  Future<void> _resolveCameraPermission() async {
+    final permission = await _camera.resolve();
+    if (mounted) setState(() => _cameraPermission = permission);
+  }
+
   Future<void> _addOrEditAlarm([Alarm? existing]) async {
     final appState = context.read<AppState>();
     // Kopya da `existing` ile açılır ama henüz kayıtlı değildir; silme
@@ -684,6 +709,7 @@ class _RemindersScreenState extends State<RemindersScreen>
 
     await _ensureAlarmPermission();
     await _saveAlarm(appState, result);
+    await _ensureCameraPermission(result);
   }
 
   Future<void> _saveAlarm(AppState appState, Alarm alarm) async {
@@ -1061,6 +1087,8 @@ class _RemindersScreenState extends State<RemindersScreen>
                 setState(() => _batteryDismissed = true);
                 await _storage.setSetting(BatteryAdvice.dismissedKey, 'true');
               },
+              cameraPermission: _cameraPermission,
+              onResolveCameraPermission: _resolveCameraPermission,
               onToggle: _toggleAlarm,
               onEdit: _addOrEditAlarm,
               onDuplicate: _duplicateAlarm,

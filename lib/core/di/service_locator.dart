@@ -33,6 +33,7 @@ import '../interfaces/local_storage.dart';
 import '../interfaces/notification_service.dart';
 import '../interfaces/widget_publisher.dart';
 import '../services/timezone_service.dart';
+import '../services/camera_permission_service.dart';
 import '../services/device_settings_service.dart';
 import '../services/exact_alarm_service.dart';
 import '../theme/theme_controller.dart';
@@ -205,6 +206,9 @@ class ServiceLocator {
 
     final deviceSettings = DeviceSettingsService();
     register<DeviceSettingsService>(deviceSettings);
+    register<CameraPermissionService>(
+      CameraPermissionService(openAppSettings: Geolocator.openAppSettings),
+    );
     register<PermissionSetup>(
       PermissionSetup(
         storage: localStorage,

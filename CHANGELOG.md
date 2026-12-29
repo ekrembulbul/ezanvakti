@@ -4,6 +4,13 @@ Bu projedeki dikkate değer değişiklikler bu dosyada belgelenir.
 Biçim [Keep a Changelog](https://keepachangelog.com/tr/1.0.0/) temellidir ve
 proje [Semantic Versioning](https://semver.org/lang/tr/) kullanır.
 
+## [1.1.1] - 2026-12-29
+
+### Düzeltildi
+- **QR alarmı kamera izni yüzünden kilitlenmiyor:** Kamera izni artık QR görevli alarm kaydedilirken isteniyor. Alarm çalarken izin yoksa ekranda açıklama ve izni verdiren ya da ayarları açan bir düğme çıkıyor; izin verilince kamera kendiliğinden başlıyor.
+- **Kamera izni uyarısı:** Açık bir QR alarmı varken kamera izni kapalıysa Hatırlatıcılar ekranında uyarı görünüyor.
+- **Flaş düğmesi her modda görünüyor:** QR okuyucudaki flaş düğmesi aydınlık modda karanlık odada, karanlık modda da aydınlık yerde seçilmiyordu; artık kendi zemininde duruyor.
+
 ## [1.1.0] - 2026-12-23
 
 ### Eklendi
