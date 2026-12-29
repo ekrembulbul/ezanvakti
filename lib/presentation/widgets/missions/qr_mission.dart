@@ -155,7 +155,7 @@ class _QrMissionState extends State<QrMission> {
                       },
                     ),
                   ),
-                  Positioned(top: 4, right: 4, child: _torchButton()),
+                  Positioned(top: 8, right: 8, child: _torchButton()),
                 ],
               ),
       ),
