@@ -23,6 +23,9 @@ import UIKit
     if let registrar = engineBridge.pluginRegistry.registrar(forPlugin: "EzanHeading") {
       HeadingStreamHandler.register(with: registrar)
     }
+    if let registrar = engineBridge.pluginRegistry.registrar(forPlugin: "EzanCameraPermission") {
+      CameraPermissionHandler.register(with: registrar)
+    }
   }
 }
 

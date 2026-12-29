@@ -3591,6 +3591,24 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Devam'**
   String get actionContinue;
+
+  /// QR okuyucuda izin yokken başlık
+  ///
+  /// In tr, this message translates to:
+  /// **'Kamera izni kapalı'**
+  String get cameraPermissionOff;
+
+  /// QR okuyucuda izin yokken açıklama
+  ///
+  /// In tr, this message translates to:
+  /// **'Kodu okutmak için kamera izni ver.'**
+  String get cameraPermissionOffHint;
+
+  /// Hatırlatıcılar ekranı uyarı bandı
+  ///
+  /// In tr, this message translates to:
+  /// **'Kamera izni kapalı. QR görevli alarm çaldığında kod okutulamaz.'**
+  String get cameraPermissionAlarmWarning;
 }
 
 class _AppLocalizationsDelegate

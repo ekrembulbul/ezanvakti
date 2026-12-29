@@ -1,3 +1,4 @@
+import 'package:ezanvakti/core/services/camera_permission_service.dart';
 import 'package:ezanvakti/core/services/device_settings_service.dart';
 import 'package:ezanvakti/core/services/exact_alarm_service.dart';
 import 'package:ezanvakti/features/permissions/domain/permission_setup.dart';
@@ -77,4 +78,33 @@ class PermissionFixture {
     openAppSettings: () async => appSettingsOpened++,
     isAndroid: isAndroid,
   );
+}
+
+/// Kamera izni; [answer] sistem penceresine verilen cevaptır.
+class FakeCameraPermission extends CameraPermissionService {
+  FakeCameraPermission({
+    this.current = CameraPermission.granted,
+    this.answer = CameraPermission.granted,
+  }) : super(openAppSettings: () async {});
+
+  CameraPermission current;
+  CameraPermission answer;
+  int requests = 0;
+  int settingsOpened = 0;
+
+  @override
+  Future<CameraPermission> status() async => current;
+
+  @override
+  Future<CameraPermission> request() async {
+    requests++;
+    return current = answer;
+  }
+
+  @override
+  Future<CameraPermission> resolve() async {
+    if (current != CameraPermission.blocked) return request();
+    settingsOpened++;
+    return current;
+  }
 }

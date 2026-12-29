@@ -12,6 +12,7 @@ import 'package:ezanvakti/core/models/skipped_occurrence.dart';
 import 'package:ezanvakti/core/models/notification_setting.dart';
 import 'package:ezanvakti/core/models/prayer_time.dart';
 import 'package:ezanvakti/core/providers/app_state.dart';
+import 'package:ezanvakti/core/services/camera_permission_service.dart';
 import 'package:ezanvakti/core/services/device_settings_service.dart';
 import 'package:ezanvakti/core/services/exact_alarm_service.dart';
 import 'package:ezanvakti/features/alarms/domain/alarm_scheduler.dart';
@@ -34,6 +35,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'dart:async';
 
 import '../../support/fakes.dart';
+import '../../support/permission_fakes.dart';
 import '../../alarms/fakes/fake_alarm_service.dart';
 import '../theme_harness.dart';
 
@@ -162,6 +164,7 @@ void main() {
 
   late FakeStorage storage;
   late AppState appState;
+  late FakeCameraPermission camera;
 
   void register({
     FakeNotificationService? notifications,
@@ -181,6 +184,8 @@ void main() {
     locator.register<DeviceSettingsService>(
       DeviceSettingsService(isAndroid: false),
     );
+    camera = FakeCameraPermission();
+    locator.register<CameraPermissionService>(camera);
     locator.register<AlarmService>(alarmService);
     locator.register<AlarmsManager>(AlarmsManager(scheduler: alarmScheduler));
     locator.register<SkipManager>(SkipManager(storage: storage));
@@ -482,6 +487,67 @@ void main() {
       expect(await storage.getAlarms(), [sahur]);
     },
   );
+
+  group('QR alarmının kamera izni', () {
+    const cameraText =
+        'Kamera izni kapalı. QR görevli alarm çaldığında kod okutulamaz.';
+    final qrAlarm = sahur.copyWith(
+      mission: AlarmMission.qr,
+      qrPayload: 'mutfak-kapisi',
+    );
+
+    Future<void> saveCopyOf(WidgetTester tester, Alarm alarm) async {
+      await storage.saveAlarm(alarm);
+      appState.setAlarms([alarm]);
+      await pump(tester);
+      await tester.longPress(find.textContaining('06:30'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Kopyala'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Kaydet'));
+      await tester.pumpAndSettle();
+    }
+
+    testWidgets('Kaydederken istenir; ret alarmı düşürmez, bant kalır', (
+      tester,
+    ) async {
+      camera
+        ..current = CameraPermission.askable
+        ..answer = CameraPermission.blocked;
+      await saveCopyOf(tester, qrAlarm);
+
+      expect(camera.requests, 1);
+      expect(await storage.getAlarms(), hasLength(2));
+      expect(find.text(cameraText), findsOneWidget);
+      expect(find.text('Ayarı aç'), findsOneWidget);
+    });
+
+    testWidgets('QR görevi yoksa istenmez, bant çizilmez', (tester) async {
+      camera.current = CameraPermission.askable;
+      await saveCopyOf(tester, sahur);
+
+      expect(camera.requests, 0);
+      expect(find.text(cameraText), findsNothing);
+    });
+
+    testWidgets('Banttan verilen izin bandı kaldırır', (tester) async {
+      camera.current = CameraPermission.askable;
+      appState.setAlarms([qrAlarm]);
+      await pump(tester);
+
+      await tester.tap(find.text('İzin ver'));
+      await tester.pumpAndSettle();
+      expect(find.text(cameraText), findsNothing);
+    });
+
+    testWidgets('Kapalı QR alarmı için bant çizilmez', (tester) async {
+      camera.current = CameraPermission.blocked;
+      appState.setAlarms([qrAlarm.copyWith(isActive: false)]);
+      await pump(tester);
+
+      expect(find.text(cameraText), findsNothing);
+    });
+  });
 
   testWidgets('Kopyayı kaydetmek özgün alarmı koruyarak ikinci alarm ekler', (
     tester,

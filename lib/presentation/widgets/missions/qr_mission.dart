@@ -7,6 +7,7 @@ import 'package:mobile_scanner/mobile_scanner.dart';
 import '../../../core/theme/app_tokens.dart';
 import '../../../core/theme/app_typography.dart';
 import '../../../core/theme/tokens_context.dart';
+import 'camera_permission_gate.dart';
 import 'mission_metrics.dart';
 import 'torch_button.dart';
 
@@ -143,20 +144,22 @@ class _QrMissionState extends State<QrMission> {
         // Testte kamera acilmasin diye yalnizca gercek kullanimda kurulur.
         child: widget.codes != null
             ? Container(key: kQrScannerKey, color: tokens.surface)
-            : Stack(
-                children: [
-                  Positioned.fill(
-                    child: MobileScanner(
-                      key: kQrScannerKey,
-                      controller: _controller,
-                      onDetect: (capture) {
-                        final value = capture.barcodes.firstOrNull?.rawValue;
-                        if (value != null) _onCode(value);
-                      },
+            : CameraPermissionGate(
+                builder: (_) => Stack(
+                  children: [
+                    Positioned.fill(
+                      child: MobileScanner(
+                        key: kQrScannerKey,
+                        controller: _controller,
+                        onDetect: (capture) {
+                          final value = capture.barcodes.firstOrNull?.rawValue;
+                          if (value != null) _onCode(value);
+                        },
+                      ),
                     ),
-                  ),
-                  Positioned(top: 8, right: 8, child: _torchButton()),
-                ],
+                    Positioned(top: 8, right: 8, child: _torchButton()),
+                  ],
+                ),
               ),
       ),
     );
